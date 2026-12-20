@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -21,12 +21,12 @@ namespace WindowsFormsApplication11_Part_SMS
 
         private void button1_Click(object sender, EventArgs e)
         {
+            string username = Environment.GetEnvironmentVariable("SMS_USERNAME");
+            string password = Environment.GetEnvironmentVariable("SMS_PASSWORD");
 
             for (int i = 0; i < listBox1.Items.Count; i++)
             {
-
-                c1.SendMessage("hjelovdar@gmail.com", listBox1.Items[i].ToString(), Subjectxt3.Text, Messagetxt4.Text, "hjelovdar", "!1#3(9@2", Attachtxt5.Text);
-
+                c1.SendMessage("hjelovdar@gmail.com", listBox1.Items[i].ToString(), Subjectxt3.Text, Messagetxt4.Text, username, password, Attachtxt5.Text);
             }
         }
 
@@ -34,7 +34,6 @@ namespace WindowsFormsApplication11_Part_SMS
         {
             listBox1.Items.Add(Resivtxt2.Text);
             Resivtxt2.Text = "";
-
         }
     }
 }
